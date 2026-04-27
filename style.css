@@ -1,0 +1,78 @@
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Montserrat, sans-serif;
+  background:url('bg.jpg') center/cover no-repeat fixed;
+  color:#fff;
+}
+.overlay{background:rgba(0,0,0,0.85);min-height:100vh}
+
+.header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:15px 20px;
+}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{height:40px}
+
+.nav a{
+  color:#fff;text-decoration:none;margin-left:15px;
+}
+
+.container{max-width:1000px;margin:auto;padding:20px}
+
+.section{
+  background:rgba(20,20,20,0.9);
+  border:1px solid #ff8c00;
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:20px;
+}
+
+h1 span,h2{color:#ff8c00}
+
+.input{
+  width:100%;padding:12px;margin-bottom:10px;
+  background:#1a1a1a;border:1px solid #333;border-radius:8px;color:#fff;
+}
+
+.button{
+  width:100%;padding:15px;
+  background:linear-gradient(45deg,#ff8c00,#ff5e00);
+  border:none;border-radius:10px;font-weight:bold;
+}
+
+/* таблицы */
+.table{
+  width:100%;border-collapse:collapse;
+}
+.table th,.table td{
+  padding:10px;border-bottom:1px solid #333;text-align:left;
+}
+
+/* адаптив */
+@media(min-width:768px){
+  .player-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+}
+/* плавное появление */
+.section {
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(20px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+/* кнопка */
+.button {
+  transition: 0.3s;
+}
+.button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #ff8c00;
+}
+
+/* hover строки */
+.table tr:hover {
+  background: rgba(255,140,0,0.2);
+}

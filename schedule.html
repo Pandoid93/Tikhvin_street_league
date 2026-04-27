@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Расписание</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+<div class="overlay">
+
+<div class="header">
+<div class="logo"><img src="logo.png"> Лига</div>
+<div class="nav">
+<a href="index.html">Заявка</a>
+<a href="table.html">Таблица</a>
+<a href="schedule.html">Расписание</a>
+</div>
+</div>
+
+<div class="container">
+
+<h1><span>РАСПИСАНИЕ</span> МАТЧЕЙ</h1>
+
+<div class="section">
+<table class="table">
+<tr><th>Дата</th><th>Матч</th></tr>
+<tr><td>01.05</td><td>Балтика – Оникс</td></tr>
+<tr><td>01.05</td><td>Сокол – Форс</td></tr>
+</table>
+</div>
+
+</div>
+</div>
+</body>
+</html>
+<script>
+const API = "https://script.google.com/macros/s/AKfycbzy6u0vB4JAI7bPLgPkEjxwTrh1fRI2K33hmr6uQbdo_7IQA0y9dsD3JbyrETP8iYlDaQ/exec";
+
+fetch(API + "?type=schedule")
+.then(res => res.json())
+.then(data => {
+    let html = "";
+    data.slice(1).forEach(row => {
+        html += `<tr>
+            <td>${row[0]}</td>
+            <td>${row[1]}</td>
+        </tr>`;
+    });
+    document.getElementById("scheduleBody").innerHTML = html;
+});
+</script>
+
